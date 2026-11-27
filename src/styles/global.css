@@ -582,48 +582,10 @@ main {
   outline-offset: 2px;
 }
 
-.cookie-banner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  background: #fff;
-  border-top: 4px solid var(--brand);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
-}
-
-.cookie-banner[hidden] {
-  display: none;
-}
-
-.cookie-banner-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 20px 26px;
-  display: flex;
-  align-items: center;
-  gap: 16px 32px;
-}
-
-.cookie-banner-text {
-  flex: 1;
-}
-
-.cookie-banner h2,
 .cookie-dialog h2 {
   margin: 0 0 6px;
   font-size: 18px;
   color: var(--brand);
-}
-
-.cookie-banner p {
-  margin: 0;
-  font-size: 14px;
-}
-
-.cookie-banner .cookie-actions {
-  flex-shrink: 0;
 }
 
 .cookie-dialog {
@@ -736,11 +698,6 @@ main {
 }
 
 @media (max-width: 700px) {
-  .cookie-banner-inner {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 16px;
-  }
   .cookie-actions .cookie-btn {
     flex: 1 1 0;
     min-width: 0;

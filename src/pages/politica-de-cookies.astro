@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 // Adaptat de https://www.tarragona.cat/politica-de-cookies al domini www.brigadadetarragona.cat.
 // Aquest web no fa servir analítica pròpia; l'única font de cookies és l'informe de Power BI incrustat,
-// que només es carrega amb consentiment (src/components/ConsentEmbed.astro). Si s'afegeixen cookies noves,
+// que es carrega per defecte i només es bloqueja si l'usuari el rebutja (src/components/ConsentEmbed.astro). Si s'afegeixen cookies noves,
 // actualitzeu aquesta pàgina i incrementeu CONSENT_VERSION a src/lib/consent.ts.
 ---
 
@@ -65,7 +65,10 @@ import Layout from '../layouts/Layout.astro';
               descriu a la seva <a href="https://privacy.microsoft.com/ca-es/privacystatement" target="_blank" rel="noopener">declaració de privadesa</a>.
             </td>
             <td>De sessió fins a la durada que estableixi Microsoft</td>
-            <td>Sí. El mapa no es carrega i no es contacta Microsoft fins que l'usuari ho accepta.</td>
+            <td>
+              El mapa es carrega per defecte en visitar la pàgina. L'usuari les pot rebutjar en qualsevol moment des de
+              «Configuració de cookies».
+            </td>
           </tr>
         </tbody>
       </table>
@@ -74,20 +77,16 @@ import Layout from '../layouts/Layout.astro';
     <h3>Com donem i gestionem el consentiment</h3>
     <ul>
       <li>
-        En la primera visita es mostra un avís amb les opcions «Acceptar», «Rebutjar» i «Configurar», amb la mateixa
-        visibilitat. Continuar navegant, desplaçar-se per la pàgina o tancar l'avís no es considera acceptació.
+        L'informe de Power BI de la pàgina «Mapa de l'arbrat de Tarragona» es carrega per defecte quan la visiteu.
       </li>
       <li>
-        Mentre no s'accepten les cookies de contingut de tercers, l'informe de Power BI no es carrega i en el seu lloc es
+        Podeu rebutjar les cookies de contingut de tercers en qualsevol moment des de l'enllaç «Configuració de cookies»
+        que hi ha al peu de totes les pàgines. Si les rebutgeu, el mapa es descarrega immediatament i en el seu lloc es
         mostra un avís que permet acceptar-les per veure'l. La resta del lloc web es pot fer servir sense cap limitació.
       </li>
       <li>
-        Podeu canviar o retirar el consentiment en qualsevol moment des de l'enllaç «Configuració de cookies» que hi
-        ha al peu de totes les pàgines. Si el retireu, el mapa es descarrega immediatament.
-      </li>
-      <li>
-        La decisió es conserva 12 mesos. Passat aquest termini, o si aquesta política canvia de manera rellevant, us
-        tornarem a demanar el consentiment.
+        La decisió es conserva 12 mesos. Passat aquest termini, o si aquesta política canvia de manera rellevant, es
+        torna a aplicar la configuració per defecte.
       </li>
     </ul>
     <p>
@@ -102,7 +101,7 @@ import Layout from '../layouts/Layout.astro';
 
     <h3>Transferència internacional de dades</h3>
     <p>
-      L'Ajuntament de Tarragona no realitza transferències internacionals de dades personals. Si accepteu les cookies de
+      L'Ajuntament de Tarragona no realitza transferències internacionals de dades personals. Si no rebutgeu les cookies de
       Microsoft Power BI, Microsoft pot tractar la informació que recullen fora de l'Espai Econòmic Europeu, d'acord amb
       les garanties que descriu a la seva declaració de privadesa (Microsoft està adherida al Marc de privadesa de dades
       UE-EUA).
