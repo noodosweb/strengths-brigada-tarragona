@@ -14,3 +14,13 @@ RewriteRule ^(.*)$ https://www.brigadadetarragona.cat/$1 [R=301,L]
 RewriteRule ^brigades-de-parcs-i-jardins/?$ /parcs-i-jardins/brigada [R=301,L]
 RewriteRule ^mapa-de-arbrat-de-tarragona/?$ /parcs-i-jardins/mapa-arbrat [R=301,L]
 RewriteRule ^beneficis-arbrat/?$ /parcs-i-jardins/beneficis-arbrat [R=301,L]
+
+# Acceso restringido mientras el cliente lo pida. Solo en el dominio canónico
+# (los otros redirigen antes) y sin tocar /.well-known (renovación de Let's Encrypt).
+# El fichero de contraseñas no se versiona: vive en el servidor.
+<If "%{HTTP_HOST} == 'www.brigadadetarragona.cat' && %{REQUEST_URI} !~ m#^/\.well-known/#">
+    AuthType Basic
+    AuthName "Brigades de Tarragona"
+    AuthUserFile /home/brigadatarragona/.htpasswd-web
+    Require valid-user
+</If>
