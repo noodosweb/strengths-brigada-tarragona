@@ -113,6 +113,18 @@ a {
   padding-top: 20px;
 }
 
+/* Text alineat amb el marge esquerre del Power BI (.embed); les línies no s'allarguen més del normal */
+.section--wide {
+  width: 90%;
+  max-width: 2000px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.section--wide > * {
+  max-width: var(--content-width);
+}
+
 .page-title {
   color: var(--brand);
   font-size: 28px;
@@ -294,6 +306,11 @@ a {
   .embed {
     width: 100%;
     padding: 0 0 24px;
+  }
+  .section--wide {
+    width: 100%;
+    padding-left: 26px;
+    padding-right: 26px;
   }
   .embed iframe {
     height: min(calc(100vw * 0.5625 + 56px), 100vh);
