@@ -25,10 +25,10 @@ Solo es visible lo **publicado**. Las URLs con `?draft=true` requieren login; si
 
 | Página en ArcGIS | ID | Archivo en el repo | URL final |
 |---|---|---|---|
-| Brigades de Parcs i Jardins i arbrat de Tarragona (portada) | `page_6` | `src/pages/parcs-i-jardins.astro` | `/parcs-i-jardins` |
-| Brigades de Parcs i Jardins | `page_5` | `src/pages/brigades-de-parcs-i-jardins.astro` | `/brigades-de-parcs-i-jardins` |
-| Mapa de l'arbrat de Tarragona | `page_4` | `src/pages/mapa-de-arbrat-de-tarragona.astro` | `/mapa-de-arbrat-de-tarragona` |
-| Beneficis de l'arbrat | `page_7` | `src/pages/beneficis-arbrat.astro` | `/beneficis-arbrat` |
+| Brigades de Parcs i Jardins i arbrat de Tarragona (portada) | `page_6` | `src/pages/parcs-i-jardins/index.astro` | `/parcs-i-jardins` |
+| Brigades de Parcs i Jardins | `page_5` | `src/pages/parcs-i-jardins/brigada.astro` | `/parcs-i-jardins/brigada` |
+| Mapa de l'arbrat de Tarragona | `page_4` | `src/pages/parcs-i-jardins/mapa-arbrat.astro` | `/parcs-i-jardins/mapa-arbrat` |
+| Beneficis de l'arbrat | `page_7` | `src/pages/parcs-i-jardins/beneficis-arbrat.astro` | `/parcs-i-jardins/beneficis-arbrat` |
 
 El menú está en `src/components/Nav.astro` y los estilos en `src/styles/global.css`.
 

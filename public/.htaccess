@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Dominio canónico: https://www.brigadadetarragona.cat
+RewriteCond %{HTTP_HOST} !^www\.brigadadetarragona\.cat$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://www.brigadadetarragona.cat/$1 [R=301,L]
+
+# URLs antiguas (antes de noviembre de 2026)
+RewriteRule ^brigades-de-parcs-i-jardins/?$ /parcs-i-jardins/brigada [R=301,L]
+RewriteRule ^mapa-de-arbrat-de-tarragona/?$ /parcs-i-jardins/mapa-arbrat [R=301,L]
+RewriteRule ^beneficis-arbrat/?$ /parcs-i-jardins/beneficis-arbrat [R=301,L]
