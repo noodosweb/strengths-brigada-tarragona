@@ -35,7 +35,9 @@ Desde diciembre de 2026, `page_6` (portada) y `page_5` (brigada) de esa experien
 | Brigada municipal de Parcs i Jardins | StoryMap `da113a2d32964206a895bf9a7676d411`, incrustado por iframe (se actualiza solo) | `src/pages/parcs-i-jardins/index.astro` | `/parcs-i-jardins` |
 | Notícies | Experience `ef7b2ce9bea84374ba34a2cc6c3ac633` (mismas URLs de JSON cambiando el ID); imágenes en `.../items/<ID>/resources/images/<widget>/<fichero>` | `src/pages/parcs-i-jardins/noticies.astro` | `/parcs-i-jardins/noticies` |
 
-La cabecera replica la de tarragona.cat (sección «Neteja i medi ambient») y el menú solo tiene tres apartados: Brigada, Mapa arbrat y Notícies. `beneficis-arbrat` queda fuera del menú, enlazada desde el mapa. `/parcs-i-jardins/brigada` redirige a la portada.
+**Provisional (diciembre de 2026):** la página de la brigada está en dos versiones para que el cliente elija, las dos en el menú: «(iframe)» en `/parcs-i-jardins` y «(clon)» en `/parcs-i-jardins/brigada-nova`. El clon pinta el mismo StoryMap sin iframe (`StoryBlock.astro`, `StoryImage.astro`, `storymap.css`) a partir de `src/data/storymap-brigada.json`. No se actualiza solo: si cambia el StoryMap, ejecuta `node scripts/sync-storymap.mjs`, revisa que no haya tipos de bloque nuevos y vuelve a publicar. Por petición del usuario, la política de cookies, el panel y el aviso legal ya están escritos como si solo existiera el clon (sin Esri). Si al final se queda el iframe, hay que volver a incluir ArcGIS StoryMaps en los tres (texto en el commit f19287d). Si se queda el clon, ponlo en `/parcs-i-jardins`, redirige `/brigada-nova` (astro.config y `.htaccess`) y quita el iframe y el «(clon)» del menú.
+
+La cabecera replica la de tarragona.cat (sección «Neteja i medi ambient») y el menú tiene tres apartados: Brigada (ahora duplicado, ver arriba), Mapa arbrat y Notícies. `beneficis-arbrat` queda fuera del menú, enlazada desde el mapa. `/parcs-i-jardins/brigada` redirige a la portada.
 
 Al hacer scroll aparece una barra fija con el lema, el menú y las redes. El pie también replica el de tarragona.cat, pero con los enlaces legales de este web.
 

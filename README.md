@@ -6,6 +6,7 @@ Web en Astro amb contingut d'ArcGIS (Experience Builder i StoryMaps) i la capça
 |---|---|
 | `/` | Redirigeix a `/parcs-i-jardins` |
 | `/parcs-i-jardins` | Brigada municipal de Parcs i Jardins (StoryMap incrustat) |
+| `/parcs-i-jardins/brigada-nova` | La mateixa pàgina sense iframe (provisional, fins que el client triï). S'actualitza amb `node scripts/sync-storymap.mjs` |
 | `/parcs-i-jardins/brigada` | Redirigeix a `/parcs-i-jardins` |
 | `/parcs-i-jardins/mapa-arbrat` | Mapa de l'arbrat de Tarragona (Power BI incrustat) |
 | `/parcs-i-jardins/beneficis-arbrat` | Beneficis de l'arbrat (fora del menú, enllaçada des del mapa) |

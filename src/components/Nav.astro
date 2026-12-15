@@ -4,10 +4,15 @@ import SocialLinks from './SocialLinks.astro';
 
 // Capçalera rèplica de la de tarragona.cat (secció «Neteja i medi ambient»), amb el menú propi d'aquest web.
 const links = [
-  { href: '/parcs-i-jardins', label: 'Brigada municipal de Parcs i Jardins' },
+  // Provisional: les dues versions de la pàgina de la brigada, fins que el client n'esculli una.
+  { href: '/parcs-i-jardins', label: 'Brigada municipal de Parcs i Jardins (iframe)', short: 'Brigada (iframe)' },
+  { href: '/parcs-i-jardins/brigada-nova', label: 'Brigada municipal de Parcs i Jardins (clon)', short: 'Brigada (clon)' },
   { href: '/parcs-i-jardins/mapa-arbrat', label: 'Mapa arbrat' },
   { href: '/parcs-i-jardins/noticies', label: 'Notícies' },
 ];
+
+// A la barra fixa no hi caben els noms llargs.
+const shortLinks = links.map(({ href, label, short }) => ({ href, label: short ?? label }));
 
 // Les pàgines que no són al menú (p. ex. les legals) mostren el seu propi títol a la barra mòbil.
 const { title } = Astro.props as { title?: string };
@@ -39,7 +44,7 @@ const barTitle = links.find((l) => l.href === current)?.label ?? title ?? links[
   <a class="hero-claim" href="https://www.tarragona.cat/" title="Ajuntament de Tarragona">
     <img src="/images/tarragona-fes-la-unica.svg" alt="Tarragona, fes-la única" width="279" height="30" />
   </a>
-  <NavMenu id="sticky-menu" label="Navegació fixa" links={links} current={current} />
+  <NavMenu id="sticky-menu" label="Navegació fixa" links={shortLinks} current={current} />
   <SocialLinks />
 </div>
 

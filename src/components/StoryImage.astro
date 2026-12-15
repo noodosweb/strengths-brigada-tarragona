@@ -1,0 +1,40 @@
+---
+// Imatge d'un bloc del StoryMap: es pot ampliar i, si té atribució, la mostra amb el botó «i».
+import story from '../data/storymap-brigada.json';
+
+interface Props {
+  node: any;
+  eager?: boolean;
+}
+
+const { node, eager = false } = Astro.props;
+const { data, config } = node;
+const images = story.images as Record<string, { src: string; width: number; height: number }>;
+const { src, width, height } = images[data.expressImage ?? data.image];
+const fill = config?.placement?.fill;
+const position = fill ? `${fill.x * 100}% ${fill.y * 100}%` : undefined;
+---
+
+<figure class="sm-figure" style={`--sm-natural: ${width}px`}>
+  <img
+    src={src}
+    width={width}
+    height={height}
+    alt={data.alt ?? ''}
+    loading={eager ? 'eager' : 'lazy'}
+    style={position && { objectPosition: position }}
+  />
+  {data.isExpandable !== false && <button type="button" class="sm-expand" data-sm-expand aria-label="Amplia la imatge" />}
+  {
+    data.attribution && (
+      <div class="sm-info">
+        <button type="button" data-sm-info aria-label="Informació de la imatge" aria-expanded="false">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M7.5 2.5a1 1 0 1 1 1 1 1 1 0 0 1-1-1M9 14V5H7v1h1v8H7v1h3v-1z" />
+          </svg>
+        </button>
+        <p set:html={data.attribution} hidden />
+      </div>
+    )
+  }
+</figure>

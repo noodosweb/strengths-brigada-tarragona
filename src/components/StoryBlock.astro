@@ -1,0 +1,145 @@
+---
+// Pinta un bloc del StoryMap segons el tipus. Els textos són HTML que ve d'ArcGIS en compilar.
+import story from '../data/storymap-brigada.json';
+import StoryImage from './StoryImage.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const nodes = story.nodes as Record<string, any>;
+const { type, data, config, children = [] } = nodes[id];
+const visible = !config?.isHidden;
+
+// Els enllaços a aquest mateix web s'obren a la mateixa pestanya i funcionen també en local.
+const SITE = 'https://www.brigadadetarragona.cat';
+const local = (html: string) =>
+  html.replace(/<a href="([^"]*)"[^>]*>/g, (tag, href) =>
+    href.startsWith(`${SITE}/`) ? `<a href="${href.slice(SITE.length)}">` : tag,
+  );
+
+const slides = type === 'immersive' ? children.map((slide: string) => nodes[slide].children) : [];
+const pad = (n: number) => String(n).padStart(2, '0');
+const Tag = data?.type === 'paragraph' ? 'p' : data?.type;
+---
+
+{
+  visible && type === 'storycover' && (
+    <header class="sm-cover">
+      <div class="sm-cover-text">
+        <div>
+          <h1>{data.title}</h1>
+          <p>{data.summary}</p>
+        </div>
+        <svg class="sm-arrow-down" viewBox="0 0 12 40" width="12" height="40" aria-hidden="true">
+          <path d="M6 0v38M1.5 33.5 6 38.5l4.5-5" />
+        </svg>
+      </div>
+      <StoryImage node={nodes[children[0]]} eager />
+    </header>
+  )
+}
+
+{
+  visible && type === 'navigation' && (
+    <nav class="sm-nav" aria-label="Apartats de la pàgina" data-sm-nav>
+      <button type="button" data-sm-nav-move="-1" aria-label="Apartats anteriors" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M16 8H1m4-4L1 8l4 4" /></svg>
+      </button>
+      <ol>
+        {data.links.map((link: any) => (
+          <li>
+            <a href={`#${link.nodeId}`} set:html={link.customText ?? nodes[link.nodeId].data.text} />
+          </li>
+        ))}
+      </ol>
+      <button type="button" data-sm-nav-move="1" aria-label="Apartats següents" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8h15m-4-4 4 4-4 4" /></svg>
+      </button>
+    </nav>
+  )
+}
+
+{
+  visible && type === 'text' && data.text && (
+    <Tag
+      id={id}
+      class:list={['sm-text', data.textSize === 'large' && 'is-large', data.textAlignment === 'center' && 'is-center']}
+      set:html={local(data.text)}
+    />
+  )
+}
+
+{
+  visible && type === 'image' && (
+    <div class="sm-image">
+      <StoryImage node={nodes[id]} />
+    </div>
+  )
+}
+
+{
+  visible && type === 'button' && (
+    <p class="sm-button">
+      <a href={data.link.replace(SITE, '')}>{data.text}</a>
+    </p>
+  )
+}
+
+{
+  visible && type === 'gallery' && (
+    <div class="sm-gallery">
+      {children.map((child: string) => (
+        <StoryImage node={nodes[child]} />
+      ))}
+    </div>
+  )
+}
+
+{
+  visible && type === 'immersive' && data.subtype !== 'slideshow' && (
+    slides.map(([panel, media]: string[]) => (
+      <section class="sm-sidecar">
+        <div class="sm-media">
+          <StoryImage node={nodes[media]} />
+        </div>
+        <div class="sm-panel">
+          {nodes[panel].children.map((child: string) => (
+            <Astro.self id={child} />
+          ))}
+        </div>
+      </section>
+    ))
+  )
+}
+
+{
+  visible && type === 'immersive' && data.subtype === 'slideshow' && (
+    <section class="sm-slideshow" aria-roledescription="carrusel" aria-label="Tasques principals" data-sm-slideshow>
+      {slides.map(([panel, media]: string[], i: number) => (
+        <div class:list={['sm-slide', i === 0 && 'is-active']} inert={i !== 0}>
+          <div class="sm-media">
+            <StoryImage node={nodes[media]} />
+          </div>
+          <div class="sm-panel">
+            {nodes[panel].children.map((child: string) => (
+              <Astro.self id={child} />
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="sm-controls">
+        <button type="button" data-sm-move="-1" aria-label="Diapositiva anterior" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14 7-5 5 5 5" /></svg>
+        </button>
+        <button type="button" data-sm-move="1" aria-label="Diapositiva següent">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m10 7 5 5-5 5" /></svg>
+        </button>
+      </div>
+      <p class="sm-count" aria-live="polite">
+        <span data-sm-current>01</span> <span>/</span> <span>{pad(slides.length)}</span>
+      </p>
+    </section>
+  )
+}

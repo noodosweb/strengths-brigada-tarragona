@@ -1,0 +1,904 @@
+{
+  "root": "n-OqVppq",
+  "nodes": {
+    "n-VwOfor": {
+      "type": "image",
+      "data": {
+        "image": "r-gnrg2o",
+        "isExpandable": false
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fit": {
+            "color": "backgroundColor"
+          },
+          "fill": {
+            "x": 0.48908156124665775,
+            "y": 0.6384166259765625
+          }
+        }
+      }
+    },
+    "n-IX6vWA": {
+      "type": "storycover",
+      "data": {
+        "type": "sidebyside",
+        "title": "Brigada municipal de Parcs i Jardins de Tarragona",
+        "summary": "Cuidem els espais verds per construir una Tarragona més saludable i sostenible.",
+        "byline": "",
+        "titlePanelVerticalPosition": "top",
+        "titlePanelHorizontalPosition": "start",
+        "titlePanelStyle": "gradient",
+        "titlePanelSize": "large"
+      },
+      "config": {
+        "isHidden": false
+      },
+      "children": [
+        "n-VwOfor"
+      ]
+    },
+    "n-UmS4rr": {
+      "type": "navigation",
+      "data": {
+        "links": [
+          {
+            "nodeId": "n-VqqatF"
+          },
+          {
+            "nodeId": "n-7jQUr3",
+            "customText": "Descobreix el nostre arbrat"
+          },
+          {
+            "nodeId": "n-gCjmeE"
+          },
+          {
+            "nodeId": "n-sFlkP4"
+          },
+          {
+            "nodeId": "n-OG6sfT",
+            "customText": "Per una Tarragona més verda"
+          },
+          {
+            "nodeId": "n-i3pwgb"
+          }
+        ]
+      },
+      "config": {
+        "isHidden": false
+      }
+    },
+    "n-VqqatF": {
+      "type": "text",
+      "data": {
+        "type": "h2",
+        "text": "Qui som?"
+      }
+    },
+    "n-BNEmfG": {
+      "type": "text",
+      "data": {
+        "text": "Som l&apos;equip de Parcs i Jardins de Tarragona, els professionals que treballem diàriament per cuidar, conservar i millorar els espais verds públics de la ciutat.",
+        "type": "paragraph"
+      }
+    },
+    "n-nSHtfw": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>La nostra activitat és present als carrers, places, parcs i jardins dels diferents barris de Tarragona. Ens encarreguem de mantenir la vegetació, cuidar l'arbrat i contribuir a crear espais públics on la ciutadania pugui passejar, descansar i gaudir de la natura.</span>"
+      }
+    },
+    "n-PmIKzp": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>Amb la nostra feina, contribuïm a fer de Tarragona una ciutat més verda, saludable i agradable per viure-hi.</span>"
+      }
+    },
+    "n-20DhX7": {
+      "type": "image",
+      "data": {
+        "image": "r-eX6bPY",
+        "expressImage": "r-S8owL0",
+        "expressImageDataId": "r-L604OU"
+      }
+    },
+    "n-7jQUr3": {
+      "type": "text",
+      "data": {
+        "type": "h2",
+        "text": "Descobreix l&apos;arbrat de Tarragona"
+      }
+    },
+    "n-9smPtD": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "medium",
+        "type": "paragraph",
+        "text": "Coneix els arbres que formen part dels nostres carrers, places i barris."
+      }
+    },
+    "n-90wxW0": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "Explora el mapa interactiu de l&apos;arbrat municipal, localitza els arbres del teu entorn i consulta&apos;n l&apos;espècie i la ubicació."
+      }
+    },
+    "n-b3ssje": {
+      "type": "button",
+      "data": {
+        "text": "Accedeix al mapa de l'arbrat",
+        "link": "https://www.brigadadetarragona.cat/parcs-i-jardins/mapa-arbrat/",
+        "alignment": "center"
+      }
+    },
+    "n-HbmVGf": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "medium",
+        "type": "paragraph",
+        "text": "Tarragona compta amb més de <strong>14.000 arbres viaris</strong>, distribuïts pels carrers i places dels diferents barris de la ciutat.\n\nL’espècie més abundant és la mèlia (<em>Melia azedarach</em>), amb més de 4.000 exemplars. Més del 35 % d’aquests es concentren al districte de Torreforta i Barris Adjacents, especialment als carrers A, H, de Josep Maria Folch i Torres i de Joan Amades i Gelats."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-anXrfn": {
+      "type": "image",
+      "data": {
+        "image": "r-V2MwB1"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-JZgtKT": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "A través de la <a href=\"https://www.brigadadetarragona.cat/parcs-i-jardins/mapa-arbrat/\" rel=\"noopener noreferrer\" target=\"_blank\">plataforma interactiva</a>, pots descobrir quines espècies predominen a cada barri, consultar-ne la distribució i conèixer millor la diversitat de l’arbrat viari de Tarragona"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-InKAwc": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "panelStyle": "themed",
+        "position": "start",
+        "size": "small"
+      },
+      "children": [
+        "n-HbmVGf",
+        "n-anXrfn",
+        "n-JZgtKT"
+      ]
+    },
+    "n-HL0zz8": {
+      "type": "image",
+      "data": {
+        "image": "r-iCd0D0",
+        "isExpandable": true
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fill": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "fit": {
+            "color": "backgroundColor"
+          }
+        }
+      }
+    },
+    "n-vUGHYQ": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-InKAwc",
+        "n-HL0zz8"
+      ]
+    },
+    "n-RNteOg": {
+      "type": "immersive",
+      "data": {
+        "type": "sidecar",
+        "subtype": "floating-panel",
+        "narrativePanelPosition": "start",
+        "narrativePanelSize": "medium"
+      },
+      "children": [
+        "n-vUGHYQ"
+      ]
+    },
+    "n-gCjmeE": {
+      "type": "text",
+      "data": {
+        "type": "h2",
+        "text": "Què fem?"
+      }
+    },
+    "n-SUvo1D": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "Treballem diàriament per conservar i millorar els espais verds de Tarragona, garantint el bon estat de la vegetació i dels elements que en formen part."
+      }
+    },
+    "n-Ks5C3A": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>Les nostres principals tasques són:</span>"
+      }
+    },
+    "n-JOQDpq": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "type": "h3",
+        "text": "Poda i manteniment de l&apos;arbrat."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-P9c6VY": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "large",
+        "type": "paragraph",
+        "text": "Cuidem els arbres mitjançant actuacions de poda, retirada de branques seques o malmeses i altres tasques de manteniment per afavorir-ne el desenvolupament i garantir la seguretat de l&apos;entorn."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-LrzXYV": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "position": "start-top",
+        "size": "small",
+        "panelStyle": "themed"
+      },
+      "children": [
+        "n-JOQDpq",
+        "n-P9c6VY"
+      ]
+    },
+    "n-C7H61V": {
+      "type": "image",
+      "data": {
+        "image": "r-DngxTG",
+        "isExpandable": true,
+        "attribution": "<a href=\"https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html?</a>"
+      }
+    },
+    "n-axZAf0": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-LrzXYV",
+        "n-C7H61V"
+      ]
+    },
+    "n-JVLQXc": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "type": "h3",
+        "text": "Cura de les gespes, plantes i arbustos"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-ikLr8t": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "large",
+        "type": "paragraph",
+        "text": "Realitzem tasques de sega, retall i manteniment de la vegetació ornamental per conservar la qualitat paisatgística dels espais verds."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-vqsQH7": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "position": "start-top",
+        "size": "small",
+        "panelStyle": "themed"
+      },
+      "children": [
+        "n-JVLQXc",
+        "n-ikLr8t"
+      ]
+    },
+    "n-GGFhJD": {
+      "type": "image",
+      "data": {
+        "image": "r-TJBjjh",
+        "isExpandable": true,
+        "attribution": "<a href=\"https://www.diarimes.com/ca/tarragona/220215/tarragona-comenca-millorar-parc-del-francoli_120640.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diarimes.com/ca/tarragona/220215/tarragona-comenca-millorar-parc-del-francoli_120640.html?</a>"
+      }
+    },
+    "n-laqtPC": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-vqsQH7",
+        "n-GGFhJD"
+      ]
+    },
+    "n-cuAKLw": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "type": "h3",
+        "text": "Plantació d&apos;arbres i vegetació"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-d02PyU": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "large",
+        "type": "paragraph",
+        "text": "Incorporem nous arbres, plantes i arbustos per renovar i ampliar el patrimoni verd de Tarragona, prioritzant espècies adaptades a les condicions climàtiques i urbanes de la ciutat."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-0xaAb8": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "position": "start-top",
+        "size": "small",
+        "panelStyle": "themed"
+      },
+      "children": [
+        "n-cuAKLw",
+        "n-d02PyU"
+      ]
+    },
+    "n-yQMqaw": {
+      "type": "image",
+      "data": {
+        "image": "r-v6FUSH",
+        "isExpandable": true,
+        "attribution": "<a href=\"https://www.tarragona.cat/neteja-i-medi-ambient/noticies/noticies-2024/parcs-i-jardins-planta-una-setantena-darbres-a-les-escoles-de-tarragona/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.tarragona.cat/neteja-i-medi-ambient/noticies/noticies-2024/parcs-i-jardins-planta-una-setantena-darbres-a-les-escoles-de-tarragona/</a>"
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fill": {
+            "x": 0.5275274053350225,
+            "y": 0.8624166259765625
+          },
+          "fit": {
+            "color": "backgroundColor"
+          }
+        }
+      }
+    },
+    "n-fM150E": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-0xaAb8",
+        "n-yQMqaw"
+      ]
+    },
+    "n-QQzS5C": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "type": "h3",
+        "text": "Manteniment dels sistemes de reg"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-vecIfr": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "large",
+        "type": "paragraph",
+        "text": "Revisem i mantenim les instal·lacions de reg, adaptant l&apos;aportació d&apos;aigua a les necessitats de la vegetació i promovent un ús eficient dels recursos hídrics."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-QONFk2": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "position": "start-top",
+        "size": "small",
+        "panelStyle": "themed"
+      },
+      "children": [
+        "n-QQzS5C",
+        "n-vecIfr"
+      ]
+    },
+    "n-uoXe2x": {
+      "type": "image",
+      "data": {
+        "image": "r-GJnC25",
+        "isExpandable": true,
+        "attribution": "<a href=\"https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/tgn-vila-florida/galeries-dimatges/galeria-dimatges-2022?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/tgn-vila-florida/galeries-dimatges/galeria-dimatges-2022?</a>"
+      }
+    },
+    "n-wwS5fC": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-QONFk2",
+        "n-uoXe2x"
+      ]
+    },
+    "n-hYFgKv": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "type": "h3",
+        "text": "Conservació dels espais verds"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-zlHfdP": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "large",
+        "type": "paragraph",
+        "text": "Mantenim i millorem els parcs, jardins, parterres i altres zones enjardinades perquè siguin espais agradables i accessibles per a la ciutadania."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-0QQtCD": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "position": "start-top",
+        "size": "small",
+        "panelStyle": "themed"
+      },
+      "children": [
+        "n-hYFgKv",
+        "n-zlHfdP"
+      ]
+    },
+    "n-AsP8tZ": {
+      "type": "image",
+      "data": {
+        "image": "r-QcOcPT",
+        "isExpandable": true,
+        "attribution": "<a href=\"https://www.instagram.com/p/De311FlDxFI/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.instagram.com/p/De311FlDxFI/</a>"
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fill": {
+            "x": 0.5252659574468085,
+            "y": 0.7944166259765625
+          },
+          "fit": {
+            "color": "backgroundColor"
+          }
+        }
+      }
+    },
+    "n-DR7B49": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-0QQtCD",
+        "n-AsP8tZ"
+      ]
+    },
+    "n-aqb2Ao": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "type": "h3",
+        "text": "Control de plagues i malalties"
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-61gIym": {
+      "type": "text",
+      "data": {
+        "textAlignment": "start",
+        "textSize": "large",
+        "type": "paragraph",
+        "text": "Fem un seguiment de l&apos;estat de salut de la vegetació per detectar possibles plagues, malalties i altres incidències i actuar abans que es produeixin danys importants."
+      },
+      "config": {
+        "size": "wide"
+      }
+    },
+    "n-62E1u9": {
+      "type": "immersive-narrative-panel",
+      "data": {
+        "position": "start-top",
+        "size": "small",
+        "panelStyle": "themed"
+      },
+      "children": [
+        "n-aqb2Ao",
+        "n-61gIym"
+      ]
+    },
+    "n-km68o2": {
+      "type": "image",
+      "data": {
+        "image": "r-QD0vpN",
+        "isExpandable": true,
+        "attribution": "<a href=\"https://www.diaridetarragona.com/tarragona/253983/oruga-procesionaria-llega-tarragona-ayuntamiento-aplica-nuevas-trampas-estrategias.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diaridetarragona.com/tarragona/253983/oruga-procesionaria-llega-tarragona-ayuntamiento-aplica-nuevas-trampas-estrategias.html?</a>"
+      }
+    },
+    "n-h3yLfX": {
+      "type": "immersive-slide",
+      "data": {
+        "transition": "fade"
+      },
+      "children": [
+        "n-62E1u9",
+        "n-km68o2"
+      ]
+    },
+    "n-8jy2hD": {
+      "type": "immersive",
+      "data": {
+        "type": "sidecar",
+        "subtype": "slideshow",
+        "narrativePanelPosition": "start",
+        "narrativePanelSize": "small"
+      },
+      "children": [
+        "n-axZAf0",
+        "n-laqtPC",
+        "n-fM150E",
+        "n-wwS5fC",
+        "n-DR7B49",
+        "n-h3yLfX"
+      ]
+    },
+    "n-sFlkP4": {
+      "type": "text",
+      "data": {
+        "type": "h2",
+        "text": "Cuidem l&apos;arbrat de Tarragona"
+      }
+    },
+    "n-uhy1u5": {
+      "type": "text",
+      "data": {
+        "text": "Els arbres són una part essencial del paisatge urbà i del patrimoni natural de Tarragona. La seva presència als carrers, places i parcs contribueix directament a millorar la qualitat de vida de la ciutadania.",
+        "type": "paragraph"
+      }
+    },
+    "n-Y5EM8i": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>Des de Parcs i Jardins fem un seguiment de l'estat de l'arbrat municipal al llarg del seu cicle de vida, des de la plantació fins al seu desenvolupament i maduresa.</span>"
+      }
+    },
+    "n-oLm3Xv": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>Mitjançant les actuacions de manteniment, la reposició d'exemplars i les noves plantacions, treballem per conservar i ampliar el patrimoni arbori de Tarragona i adaptar-lo a les necessitats presents i futures de la ciutat.</span>"
+      }
+    },
+    "n-3xOutx": {
+      "type": "text",
+      "data": {
+        "type": "h3",
+        "text": "Els arbres: molt més que ombra",
+        "textAlignment": "center"
+      }
+    },
+    "n-b3RwAW": {
+      "type": "image",
+      "data": {
+        "image": "r-ez2oCU",
+        "attribution": "L’ombra i l’evapotranspiració contribueixen a reduir la <strong>temperatura </strong>ambiental."
+      }
+    },
+    "n-MsL3vw": {
+      "type": "image",
+      "data": {
+        "image": "r-c3XV1X",
+        "attribution": "Les fulles retenen pols i contaminants atmosfèrics millorant la <strong>qualitat de l&apos;aire</strong>"
+      }
+    },
+    "n-qlr9hp": {
+      "type": "image",
+      "data": {
+        "image": "r-wDCWe0",
+        "attribution": "Els arbres proporcionen aliment i refugi a nombroses espècies millorant les condicions per a la <strong>biodiversitat</strong>"
+      }
+    },
+    "n-WJUYMm": {
+      "type": "image",
+      "data": {
+        "image": "r-7iP4oo",
+        "attribution": "La presència d’arbres afavoreix el <strong>benestar</strong> físic i emocional."
+      }
+    },
+    "n-tFNBKn": {
+      "type": "image",
+      "data": {
+        "image": "r-FGyvVM",
+        "attribution": "Els arbres embelleixen el <strong>paisatge urbà</strong>, aporten identitat als carrers i creen espais públics més agradables i acollidors."
+      }
+    },
+    "n-KrTDRy": {
+      "type": "image",
+      "data": {
+        "image": "r-a9lOnL",
+        "attribution": "Els arbres formen part del <strong>patrimoni</strong>, paisatge i identitat cultural de Tarragona."
+      }
+    },
+    "n-JcqMQp": {
+      "type": "gallery",
+      "data": {
+        "galleryLayout": "square-dynamic"
+      },
+      "config": {
+        "size": "standard"
+      },
+      "children": [
+        "n-b3RwAW",
+        "n-MsL3vw",
+        "n-qlr9hp",
+        "n-WJUYMm",
+        "n-tFNBKn",
+        "n-KrTDRy"
+      ]
+    },
+    "n-OG6sfT": {
+      "type": "text",
+      "data": {
+        "text": "Treballem per una Tarragona més verda",
+        "type": "h2"
+      }
+    },
+    "n-5owRqQ": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "Els espais verds tenen un paper fonamental en l&apos;adaptació de Tarragona als reptes ambientals i climàtics dels pròxims anys."
+      }
+    },
+    "n-ydrH0P": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>Des de Parcs i Jardins treballem per conservar i ampliar el patrimoni verd municipal, afavorir la biodiversitat urbana, millorar l'eficiència en l'ús de l'aigua i potenciar la presència de vegetació als diferents barris de la ciutat.</span>"
+      }
+    },
+    "n-uHPXO0": {
+      "type": "text",
+      "data": {
+        "type": "paragraph",
+        "text": "<span>El nostre objectiu és contribuir a construir una Tarragona més preparada davant el canvi climàtic i amb espais públics més saludables per a les generacions actuals i futures.</span>"
+      }
+    },
+    "n-i3pwgb": {
+      "type": "text",
+      "data": {
+        "text": "Actualitat de Parcs i Jardins",
+        "type": "h2"
+      }
+    },
+    "n-i32iVG": {
+      "type": "text",
+      "data": {
+        "text": "Coneix les <a href=\"https://www.brigadadetarragona.cat/parcs-i-jardins/noticies/\" rel=\"noopener noreferrer\" target=\"_blank\">darreres actuacions</a> de Parcs i Jardins de Tarragona.",
+        "type": "paragraph"
+      }
+    },
+    "n-f0GNQU": {
+      "type": "text",
+      "data": {
+        "text": "",
+        "type": "h2"
+      }
+    },
+    "n-QsVRpi": {
+      "type": "text",
+      "data": {
+        "text": "",
+        "type": "paragraph"
+      }
+    },
+    "n-7R7rud": {
+      "type": "attribution",
+      "data": {
+        "content": "",
+        "attribution": ""
+      }
+    },
+    "n-tjoolg": {
+      "type": "credits",
+      "config": {
+        "isHidden": true
+      },
+      "children": [
+        "n-f0GNQU",
+        "n-QsVRpi",
+        "n-7R7rud"
+      ]
+    },
+    "n-OqVppq": {
+      "type": "story",
+      "data": {
+        "storyTheme": "r-iCFfb2",
+        "storyLogoLink": "",
+        "storyLogoAlt": "",
+        "storyLogoResource": "r-hlt9nh"
+      },
+      "config": {
+        "coverDate": "none",
+        "isSocialIconsHidden": false,
+        "shouldHideSimilarItems": true,
+        "scriptEmbedDomains": [],
+        "isScriptEmbedEnabled": false,
+        "storyLocale": "es"
+      },
+      "children": [
+        "n-IX6vWA",
+        "n-UmS4rr",
+        "n-VqqatF",
+        "n-BNEmfG",
+        "n-nSHtfw",
+        "n-PmIKzp",
+        "n-20DhX7",
+        "n-7jQUr3",
+        "n-9smPtD",
+        "n-90wxW0",
+        "n-b3ssje",
+        "n-RNteOg",
+        "n-gCjmeE",
+        "n-SUvo1D",
+        "n-Ks5C3A",
+        "n-8jy2hD",
+        "n-sFlkP4",
+        "n-uhy1u5",
+        "n-Y5EM8i",
+        "n-oLm3Xv",
+        "n-3xOutx",
+        "n-JcqMQp",
+        "n-OG6sfT",
+        "n-5owRqQ",
+        "n-ydrH0P",
+        "n-uHPXO0",
+        "n-i3pwgb",
+        "n-i32iVG",
+        "n-tjoolg"
+      ]
+    }
+  },
+  "images": {
+    "r-gnrg2o": {
+      "src": "/images/storymap/9klEeVY7O-llSLru8higk.png",
+      "width": 556,
+      "height": 743
+    },
+    "r-S8owL0": {
+      "src": "/images/storymap/wqofEmzLm9Tp73dP5nGcx.jpeg",
+      "width": 2032,
+      "height": 1136
+    },
+    "r-V2MwB1": {
+      "src": "/images/storymap/0xlzwIGA-43ThwFWBXefe.png",
+      "width": 299,
+      "height": 423
+    },
+    "r-iCd0D0": {
+      "src": "/images/storymap/ezJ5CaqkMoHVGvRBWEnOj.png",
+      "width": 1508,
+      "height": 733
+    },
+    "r-DngxTG": {
+      "src": "/images/storymap/-iqA4etKSG97F2WdFXCoS.png",
+      "width": 791,
+      "height": 498
+    },
+    "r-TJBjjh": {
+      "src": "/images/storymap/tvBJXbBMJ7m5fSY7CKAGx.jpeg",
+      "width": 650,
+      "height": 430
+    },
+    "r-v6FUSH": {
+      "src": "/images/storymap/ahZm0VMnZlgNx216Kgzly.png",
+      "width": 768,
+      "height": 576
+    },
+    "r-GJnC25": {
+      "src": "/images/storymap/axOcpAfYMadQGHMyrNj8B.png",
+      "width": 768,
+      "height": 512
+    },
+    "r-QcOcPT": {
+      "src": "/images/storymap/fI5y5hqQEpsjsGtQpHS0Z.png",
+      "width": 1530,
+      "height": 2040
+    },
+    "r-QD0vpN": {
+      "src": "/images/storymap/8b7281a7-f0e8-47ec-a258-81a706d9f249.jpeg",
+      "width": 5000,
+      "height": 3333
+    },
+    "r-ez2oCU": {
+      "src": "/images/storymap/k1iT1mNNHTA2VZv6-Ivey.png",
+      "width": 180,
+      "height": 177
+    },
+    "r-c3XV1X": {
+      "src": "/images/storymap/STAb4fLc-ZxcZ5i_bGgdr.png",
+      "width": 178,
+      "height": 181
+    },
+    "r-wDCWe0": {
+      "src": "/images/storymap/NtSrNhOONgxpA9q8vFg0E.png",
+      "width": 180,
+      "height": 178
+    },
+    "r-7iP4oo": {
+      "src": "/images/storymap/BwreiPdx6Rgf6Y5wGqCtv.png",
+      "width": 176,
+      "height": 176
+    },
+    "r-FGyvVM": {
+      "src": "/images/storymap/UY0mn4BCxCOGhMH0EPhIU.png",
+      "width": 179,
+      "height": 177
+    },
+    "r-a9lOnL": {
+      "src": "/images/storymap/8CNhDB9KKRjvRBRCbTmtL.png",
+      "width": 188,
+      "height": 189
+    }
+  }
+}
