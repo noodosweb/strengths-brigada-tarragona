@@ -1,6 +1,6 @@
 ---
 // Panell de configuració de cookies (s'obre des del peu de pàgina).
-// No hi ha bàner: el Power BI es carrega per defecte i només es bloqueja si l'usuari el rebutja aquí
+// No hi ha bàner: el Power BI i el StoryMap es carreguen per defecte i només es bloquegen si l'usuari els rebutja aquí
 // (vegeu ConsentEmbed.astro i src/lib/consent.ts).
 ---
 
@@ -28,10 +28,11 @@
 
     <div class="cookie-option">
       <div>
-        <h3>Contingut de tercers (Microsoft Power BI)</h3>
+        <h3>Contingut de tercers (Microsoft Power BI i ArcGIS StoryMaps)</h3>
         <p>
-          Permet carregar el mapa interactiu de l'arbrat, que Microsoft serveix des de app.powerbi.com i que pot
-          instal·lar les seves pròpies cookies. Està activat per defecte; si el desactives, el mapa no es mostrarà.
+          Permet carregar el mapa interactiu de l'arbrat, que Microsoft serveix des de app.powerbi.com, i la
+          presentació de la brigada, que Esri serveix des de storymaps.arcgis.com. Tots dos poden instal·lar les seves
+          pròpies cookies. Està activat per defecte; si ho desactives, aquests continguts no es mostraran.
         </p>
       </div>
       <label class="cookie-switch">

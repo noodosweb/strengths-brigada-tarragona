@@ -1,4 +1,24 @@
 ---
+// Peu rèplica del de tarragona.cat, amb els enllaços legals d'aquest web.
+const services = [
+  {
+    title: 'OMAC',
+    text: "Oficines d'atenció ciutadana",
+    href: 'https://www.tarragona.cat/lajuntament/tramits-i-serveis/atencio-ciutadana/oficines-datencio-ciutadana',
+  },
+  { title: 'Plànol', text: 'Amb les dependències municipals', href: 'https://www.tarragona.cat/la-ciutat/planol' },
+  {
+    title: 'EPP!',
+    text: "Avisa'ns d'incidències a la via pública",
+    href: 'https://www.tarragona.cat/neteja/avisos-i-incidencies/aplicacio-epp',
+  },
+  {
+    title: 'Telèfons',
+    text: "Principals telèfons d'interès",
+    href: 'https://www.tarragona.cat/la-ciutat/telefons-i-adreces-dinteres/municipals',
+  },
+];
+
 const links = [
   { href: '/avis-legal', label: 'Avís legal' },
   { href: '/politica-de-privacitat', label: 'Política de privacitat' },
@@ -7,12 +27,30 @@ const links = [
 
 const normalize = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 const current = normalize(Astro.url.pathname);
-const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
+  <ul class="footer-services">
+    {services.map((s) => (
+      <li>
+        <a href={s.href} target="_blank" rel="noopener">
+          <strong>{s.title}</strong>
+          <span>{s.text}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="footer-logos">
+    <a href="https://www.tarragona.cat/" target="_blank" rel="noopener">
+      <img class="footer-logo" src="/images/logo-ajuntament.svg" alt="Ajuntament de Tarragona" loading="lazy" />
+    </a>
+    <a href="https://www.tarragona.cat/patrimoni/patrimoni-mundial" target="_blank" rel="noopener">
+      <img class="footer-logo-unesco" src="/images/logo-unesco.svg" alt="Tarragona Patrimoni Mundial" loading="lazy" />
+    </a>
+  </div>
+
   <div class="footer-inner">
-    <p class="footer-copy">© {year} Ajuntament de Tarragona</p>
     <nav aria-label="Informació legal">
       <ul class="footer-links">
         {links.map((l) => (
@@ -25,5 +63,9 @@ const year = new Date().getFullYear();
         </li>
       </ul>
     </nav>
+    <p class="footer-address">
+      Ajuntament de Tarragona - Plaça de la Font, 1 43003 Tarragona - Tel. <a href="tel:+34977296100">977296100</a>
+      <a href="mailto:ajuntament@tarragona.cat">ajuntament@tarragona.cat</a>
+    </p>
   </div>
 </footer>

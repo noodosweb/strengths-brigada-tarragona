@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Contingut de l'Experience Builder «Notícies» (ID ef7b2ce9bea84374ba34a2cc6c3ac633), en el mateix ordre.
+const news = [
+  {
+    title: 'Poda preventiva de les palmeres per reduir els riscos associats al vent',
+    text: 'La brigada municipal realitza actuacions de poda preventiva de les palmeres per evitar la caiguda de fulles seques i millorar la seguretat de la ciutadania durant els episodis de vent fort.',
+    img: '/images/noticies/poda-palmeres.jpg',
+    alt: 'Operaris podant palmeres de nit amb una plataforma elevadora',
+    source: 'Diari de Tarragona',
+    date: '2026-10-23',
+    href: 'https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html',
+  },
+  {
+    title: 'Més flors, més biodiversitat i menys consum',
+    text: 'Tarragona renova els seus espais enjardinats amb flors de temporada i espècies vegetals que afavoreixen la biodiversitat i permeten reduir les necessitats de reg.',
+    img: '/images/noticies/flors-temporada.jpg',
+    alt: 'Plantació de flors de temporada al costat de la muralla',
+    source: 'Diari de Tarragona',
+    date: '2026-05-24',
+    href: 'https://www.diaridetarragona.com/tarragona/260956/tarragona-mayo-flores-biodiversidad-ahorro-agua.html',
+  },
+  {
+    title: 'Tarragona aposta pel control biològic de les plagues de l’arbrat',
+    text: 'La brigada municipal de Parcs i Jardins utilitza àcars depredadors naturals per combatre plagues com la mosca blanca dels tarongers ornamentals, evitant l’ús d’insecticides i respectant la biodiversitat urbana.',
+    img: '/images/noticies/control-biologic.jpg',
+    alt: 'Operari treballant a la capçada d’un arbre des d’una escala',
+    source: 'Ajuntament de Tarragona · Instagram',
+    date: '2026-07-21',
+    href: 'https://www.instagram.com/reel/DbD5S8BFXmH/',
+  },
+];
+
+const formatDate = (iso: string) => iso.split('-').reverse().join('/');
+---
+
+<Layout title="Notícies">
+  <section class="section section--title section--news">
+    <h1 class="page-title">Notícies</h1>
+  </section>
+
+  <section class="section section--news news">
+    {news.map((n) => (
+      <article class="news-item">
+        <img src={n.img} alt={n.alt} loading="lazy" />
+        <div class="news-body">
+          <h2>{n.title}</h2>
+          <p>{n.text}</p>
+          <a class="news-link" href={n.href} target="_blank" rel="noopener" aria-label={`Llegir la notícia completa: ${n.title}`}>
+            Llegir la notícia completa
+          </a>
+          <div class="news-meta">
+            <span>{n.source}</span>
+            <time datetime={n.date}>{formatDate(n.date)}</time>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</Layout>

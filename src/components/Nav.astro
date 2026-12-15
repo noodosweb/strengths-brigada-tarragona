@@ -1,9 +1,12 @@
 ---
+import NavMenu from './NavMenu.astro';
+import SocialLinks from './SocialLinks.astro';
+
+// Capçalera rèplica de la de tarragona.cat (secció «Neteja i medi ambient»), amb el menú propi d'aquest web.
 const links = [
-  { href: '/parcs-i-jardins', label: 'Brigades de Parcs i Jardins i arbrat de Tarragona' },
-  { href: '/parcs-i-jardins/brigada', label: 'Brigades de Parcs i Jardins' },
-  { href: '/parcs-i-jardins/mapa-arbrat', label: "Mapa de l'arbrat de Tarragona" },
-  { href: '/parcs-i-jardins/beneficis-arbrat', label: "Beneficis de l'arbrat" },
+  { href: '/parcs-i-jardins', label: 'Brigada municipal de Parcs i Jardins' },
+  { href: '/parcs-i-jardins/mapa-arbrat', label: 'Mapa arbrat' },
+  { href: '/parcs-i-jardins/noticies', label: 'Notícies' },
 ];
 
 // Les pàgines que no són al menú (p. ex. les legals) mostren el seu propi títol a la barra mòbil.
@@ -11,58 +14,48 @@ const { title } = Astro.props as { title?: string };
 
 const normalize = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 const current = normalize(Astro.url.pathname);
+// A la portada no hi ha cap altre títol: el de la capçalera fa d'h1.
+const HeroTitle = current === links[0].href ? 'h1' : 'p';
+const barTitle = links.find((l) => l.href === current)?.label ?? title ?? links[0].label;
 ---
 
-<header class="topbar">
-  <nav class="nav" aria-label="Navegació principal">
-    <div class="nav-bar">
-      <span class="nav-title">{links.find((l) => l.href === current)?.label ?? title ?? links[0].label}</span>
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="nav-menu"
-        aria-label="Obre el menú"
-      >
-        <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg class="icon-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
+<header class="hero">
+  <SocialLinks />
+  <div class="hero-inner">
+    <a class="hero-claim" href="https://www.tarragona.cat/" title="Ajuntament de Tarragona">
+      <img src="/images/tarragona-fes-la-unica.svg" alt="Tarragona, fes-la única" width="279" height="30" />
+    </a>
+    <HeroTitle class="hero-title"><a href="/parcs-i-jardins">Brigada municipal de Parcs i Jardins</a></HeroTitle>
+    <div class="hero-box">
+      <p class="hero-box-title">Cuidem el patrimoni natural i l'espai públic</p>
+      <p>Ajuda'ns a mantenir la ciutat que volem</p>
     </div>
-    <ul id="nav-menu">
-      {links.map((l) => (
-        <li>
-          <a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  </div>
+  <NavMenu id="nav-menu" label="Navegació principal" links={links} current={current} title={barTitle} />
 </header>
 
+<!-- Barra fixa que apareix quan la capçalera surt de la pantalla, com a tarragona.cat -->
+<div class="stickybar" inert>
+  <a class="hero-claim" href="https://www.tarragona.cat/" title="Ajuntament de Tarragona">
+    <img src="/images/tarragona-fes-la-unica.svg" alt="Tarragona, fes-la única" width="279" height="30" />
+  </a>
+  <NavMenu id="sticky-menu" label="Navegació fixa" links={links} current={current} />
+  <SocialLinks />
+</div>
+
 <script>
-  const nav = document.querySelector<HTMLElement>('.nav');
-  const toggle = nav?.querySelector<HTMLButtonElement>('.nav-toggle');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const bar = document.querySelector<HTMLElement>('.stickybar');
 
-  const setOpen = (open: boolean) => {
-    if (!nav || !toggle) return;
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Tanca el menú' : 'Obre el menú');
-  };
-
-  toggle?.addEventListener('click', () => setOpen(!nav!.classList.contains('is-open')));
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav?.classList.contains('is-open')) {
-      setOpen(false);
-      toggle?.focus();
-    }
-  });
-
-  document.addEventListener('click', (e) => {
-    if (nav && !nav.contains(e.target as Node)) setOpen(false);
-  });
+  if (hero && bar) {
+    // Marge = alçada de la barra: entra just quan el menú de la capçalera acaba de passar per sota.
+    new IntersectionObserver(
+      ([entry]) => {
+        const visible = !entry.isIntersecting;
+        bar.classList.toggle('is-visible', visible);
+        bar.inert = !visible;
+      },
+      { rootMargin: '-56px 0px 0px 0px' },
+    ).observe(hero);
+  }
 </script>

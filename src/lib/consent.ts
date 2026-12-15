@@ -1,18 +1,18 @@
 // Consentiment de cookies (Directiva ePrivacy art. 5.3, RGPD, LSSI art. 22.2 i Guia de cookies de l'AEPD).
 //
-// - Per decisió de l'Ajuntament, el Power BI es carrega per defecte; només es bloqueja si l'usuari
-//   el rebutja explícitament des de «Configuració de cookies» (peu de pàgina).
+// - Per decisió de l'Ajuntament, el contingut de tercers (Power BI i StoryMap) es carrega per defecte; només
+//   es bloqueja si l'usuari el rebutja explícitament des de «Configuració de cookies» (peu de pàgina).
 // - La decisió es desa en localStorage (emmagatzematge tècnic exempt de consentiment) amb data i versió.
 // - Caduca als 12 mesos (l'AEPD en recomana un màxim de 24) i quan canvia CONSENT_VERSION,
 //   que cal incrementar sempre que s'afegeixin cookies o finalitats noves a la política.
 
-export const CONSENT_VERSION = 2;
+export const CONSENT_VERSION = 3;
 const STORAGE_KEY = 'brigada-cookie-consent';
 const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 export const CONSENT_EVENT = 'cookie-consent-change';
 
 export interface Consent {
-  /** Contingut de tercers incrustat que instal·la cookies (informe de Microsoft Power BI). */
+  /** Contingut de tercers incrustat que instal·la cookies (Microsoft Power BI i ArcGIS StoryMaps). */
   embeds: boolean;
 }
 

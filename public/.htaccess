@@ -11,9 +11,12 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ https://www.brigadadetarragona.cat/$1 [R=301,L]
 
 # URLs antiguas (antes de noviembre de 2026)
-RewriteRule ^brigades-de-parcs-i-jardins/?$ /parcs-i-jardins/brigada [R=301,L]
+RewriteRule ^brigades-de-parcs-i-jardins/?$ /parcs-i-jardins [R=301,L]
 RewriteRule ^mapa-de-arbrat-de-tarragona/?$ /parcs-i-jardins/mapa-arbrat [R=301,L]
 RewriteRule ^beneficis-arbrat/?$ /parcs-i-jardins/beneficis-arbrat [R=301,L]
+
+# Página retirada en diciembre de 2026 (ahora es el StoryMap de la portada)
+RewriteRule ^parcs-i-jardins/brigada/?$ /parcs-i-jardins [R=301,L]
 
 # Acceso restringido mientras el cliente lo pida. Solo en el dominio canónico
 # (los otros redirigen antes) y sin tocar /.well-known (renovación de Let's Encrypt).

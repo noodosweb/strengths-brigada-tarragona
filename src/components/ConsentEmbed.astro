@@ -6,12 +6,14 @@ interface Props {
   title: string;
   /** Nom del servei que es mostra a l'avís, p. ex. "Microsoft Power BI". */
   provider: string;
+  /** Permisos de l'iframe (atribut `allow`), p. ex. "geolocation". */
+  allow?: string;
 }
 
-const { src, title, provider } = Astro.props;
+const { src, title, provider, allow } = Astro.props;
 ---
 
-<div class="consent-embed" data-consent-embed data-src={src} data-title={title}>
+<div class="consent-embed" data-consent-embed data-src={src} data-title={title} data-allow={allow}>
   <div class="embed-placeholder" data-consent-placeholder hidden>
     <p class="embed-placeholder-title">{title}</p>
     <p>
@@ -42,6 +44,7 @@ const { src, title, provider } = Astro.props;
         frame.src = box.dataset.src!;
         frame.title = box.dataset.title!;
         frame.allowFullscreen = true;
+        if (box.dataset.allow) frame.allow = box.dataset.allow;
         frame.loading = 'lazy';
         box.append(frame);
         placeholder.hidden = true;
