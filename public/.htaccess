@@ -13,10 +13,18 @@ RewriteRule ^(.*)$ https://www.brigadadetarragona.cat/$1 [R=301,L]
 # URLs antiguas (antes de noviembre de 2026)
 RewriteRule ^brigades-de-parcs-i-jardins/?$ /parcs-i-jardins [R=301,L]
 RewriteRule ^mapa-de-arbrat-de-tarragona/?$ /parcs-i-jardins/mapa-arbrat [R=301,L]
-RewriteRule ^beneficis-arbrat/?$ /parcs-i-jardins/beneficis-arbrat [R=301,L]
+RewriteRule ^beneficis-arbrat/?$ /parcs-i-jardins [R=301,L]
 
-# Página retirada en diciembre de 2026 (ahora es el StoryMap de la portada)
-RewriteRule ^parcs-i-jardins/brigada/?$ /parcs-i-jardins [R=301,L]
+# Páginas retiradas en diciembre de 2026. El deploy no borra ficheros en el servidor,
+# así que la regla también cubre el index.html antiguo.
+RewriteRule ^parcs-i-jardins/(brigada|brigada-nova|beneficis-arbrat)(/.*)?$ /parcs-i-jardins [R=301,L]
+
+# El navegador comprueba siempre si hay una versión nueva de las páginas
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
 
 # Acceso restringido mientras el cliente lo pida. Solo en el dominio canónico
 # (los otros redirigen antes) y sin tocar /.well-known (renovación de Let's Encrypt).

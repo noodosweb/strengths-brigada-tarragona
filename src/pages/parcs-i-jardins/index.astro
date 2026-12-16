@@ -1,17 +1,139 @@
 ---
+// Versió web del StoryMap de la brigada, sense iframe. El contingut surt de src/data/storymap-brigada.json,
+// que s'actualitza amb `node scripts/sync-storymap.mjs`.
 import Layout from '../../layouts/Layout.astro';
-import ConsentEmbed from '../../components/ConsentEmbed.astro';
+import StoryBlock from '../../components/StoryBlock.astro';
+import story from '../../data/storymap-brigada.json';
+import '../../styles/storymap.css';
 
-const STORYMAP_URL = 'https://storymaps.arcgis.com/stories/da113a2d32964206a895bf9a7676d411';
+const nodes = story.nodes as Record<string, any>;
 ---
 
 <Layout title="Brigada municipal de Parcs i Jardins">
-  <div class="embed-story">
-    <ConsentEmbed
-      src={STORYMAP_URL}
-      title="Brigada municipal de Parcs i Jardins de Tarragona (ArcGIS StoryMaps)"
-      provider="ArcGIS StoryMaps (Esri)"
-      allow="geolocation"
-    />
-  </div>
+  <article class="storymap">
+    {nodes[story.root].children.map((id: string) => <StoryBlock id={id} />)}
+  </article>
+  <dialog class="sm-lightbox" aria-label="Imatge ampliada">
+    <form method="dialog">
+      <button aria-label="Tanca">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"></path></svg>
+      </button>
+    </form>
+    <img alt="" />
+  </dialog>
 </Layout>
+
+<script>
+  // Índex: marca l'apartat actual i, si no hi cap sencer, es desplaça amb les fletxes.
+  const nav = document.querySelector<HTMLElement>('[data-sm-nav]');
+  const list = nav?.querySelector('ol');
+  if (nav && list) {
+    const links = [...list.querySelectorAll('a')];
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+    const arrows = [...nav.querySelectorAll<HTMLButtonElement>('[data-sm-nav-move]')];
+    let current = -1;
+
+    const updateArrows = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      arrows[0].hidden = list.scrollLeft <= 1;
+      arrows[1].hidden = list.scrollLeft >= max - 1;
+    };
+    const updateCurrent = () => {
+      const limit = nav.getBoundingClientRect().bottom + innerHeight * 0.25;
+      const next = targets.findLastIndex((el) => el && el.getBoundingClientRect().top < limit);
+      if (next === current) return;
+      current = next;
+      links.forEach((a, i) => (i === next ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      if (next >= 0) {
+        const left = links[next].offsetLeft - (list.clientWidth - links[next].offsetWidth) / 2;
+        list.scrollTo({ left, behavior: 'smooth' });
+      }
+    };
+
+    arrows.forEach((button) =>
+      button.addEventListener('click', () =>
+        list.scrollBy({ left: Number(button.dataset.smNavMove) * list.clientWidth * 0.8, behavior: 'smooth' }),
+      ),
+    );
+    list.addEventListener('scroll', updateArrows, { passive: true });
+    addEventListener('scroll', updateCurrent, { passive: true });
+    addEventListener('resize', () => {
+      updateArrows();
+      updateCurrent();
+    });
+    updateArrows();
+    updateCurrent();
+  }
+
+  // Passi de diapositives.
+  document.querySelectorAll<HTMLElement>('[data-sm-slideshow]').forEach((box) => {
+    const slides = [...box.querySelectorAll<HTMLElement>('.sm-slide')];
+    const [prev, next] = box.querySelectorAll<HTMLButtonElement>('[data-sm-move]');
+    const count = box.querySelector<HTMLElement>('[data-sm-current]')!;
+    let index = 0;
+
+    const show = (i: number) => {
+      if (i < 0 || i >= slides.length) return;
+      index = i;
+      slides.forEach((slide, n) => {
+        slide.classList.toggle('is-active', n === i);
+        slide.inert = n !== i;
+      });
+      // Es precarreguen les imatges veïnes perquè la transició no surti en blanc.
+      [i, i + 1].forEach((n) => slides[n]?.querySelector('img')?.setAttribute('loading', 'eager'));
+      prev.hidden = i === 0;
+      next.hidden = i === slides.length - 1;
+      count.textContent = String(i + 1).padStart(2, '0');
+    };
+    const move = (step: number) => {
+      const focused = document.activeElement;
+      show(index + step);
+      // Si el botó premut desapareix en un extrem, el focus passa a l'altre.
+      if (focused === prev && prev.hidden) next.focus();
+      if (focused === next && next.hidden) prev.focus();
+    };
+
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') move(-1);
+      if (event.key === 'ArrowRight') move(1);
+    });
+  });
+
+  // Botons d'informació: només un d'obert; es tanquen amb un clic a fora o amb Esc.
+  const closeInfo = (except?: Element) =>
+    document.querySelectorAll<HTMLElement>('[data-sm-info][aria-expanded="true"]').forEach((button) => {
+      if (button === except) return;
+      button.setAttribute('aria-expanded', 'false');
+      (button.nextElementSibling as HTMLElement).hidden = true;
+    });
+
+  const lightbox = document.querySelector<HTMLDialogElement>('.sm-lightbox')!;
+  const large = lightbox.querySelector('img')!;
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const info = target.closest<HTMLElement>('[data-sm-info]');
+    if (!target.closest('.sm-info')) closeInfo();
+    // A la galeria, amb ratolí, el text ja surt en passar-hi per sobre (storymap.css); el clic és per al tàctil.
+    if (info && !(info.closest('.sm-gallery') && matchMedia('(hover: hover)').matches)) {
+      closeInfo(info);
+      const open = info.getAttribute('aria-expanded') !== 'true';
+      info.setAttribute('aria-expanded', String(open));
+      (info.nextElementSibling as HTMLElement).hidden = !open;
+    }
+
+    const image = target.closest('[data-sm-expand]')?.parentElement?.querySelector('img');
+    if (image) {
+      large.src = image.src;
+      large.alt = image.alt;
+      lightbox.showModal();
+    } else if (target === lightbox) {
+      lightbox.close();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeInfo();
+  });
+</script>

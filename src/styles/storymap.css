@@ -336,13 +336,64 @@ html:has(.storymap) {
   aspect-ratio: 1;
 }
 
+/* El text surt en passar el ratolí per la imatge o amb el teclat; en tàctil, en tocar-la. Per això el botó la cobreix tota. */
 .sm-gallery .sm-info {
+  position: static;
+  display: block;
+  height: 0; /* que no eixampli la imatge */
+}
+
+.storymap .sm-gallery .sm-info button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: default;
+}
+
+.storymap .sm-gallery .sm-info button:focus-visible {
+  outline-offset: -4px;
+}
+
+.storymap .sm-gallery .sm-info svg {
+  position: absolute;
   top: 16px;
   left: 16px;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--sm-line);
+  border-radius: 50%;
+  background: #fff;
 }
 
 .sm-gallery .sm-info p {
-  max-width: 240px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  border-width: 1px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+.sm-gallery .sm-info button:focus-visible + p {
+  display: block;
+}
+
+@media (hover: hover) {
+  .sm-gallery .sm-figure:hover .sm-info p {
+    display: block;
+  }
 }
 
 /* ---------- Text sobre imatge fixa ---------- */
@@ -548,10 +599,6 @@ html:has(.storymap) {
   .sm-panel {
     padding: 32px;
   }
-  .sm-gallery .sm-info {
-    top: 24px;
-    left: 24px;
-  }
   .storymap .sm-controls button {
     top: calc(50vh + (var(--sm-bar) + var(--sm-nav)) / 2 - 24px);
     width: 48px;
@@ -639,7 +686,8 @@ html:has(.storymap) {
     max-width: min(350px, calc(100vw - 48px));
   }
   .sm-gallery .sm-info p {
-    max-width: calc(50vw - 48px);
+    max-width: none;
+    font-size: 12px;
   }
 }
 

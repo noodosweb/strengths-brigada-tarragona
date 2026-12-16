@@ -48,13 +48,14 @@
           },
           {
             "nodeId": "n-7jQUr3",
-            "customText": "Descobreix el nostre arbrat"
+            "customText": "Descobreix l'arbrat de Tarragona"
           },
           {
             "nodeId": "n-gCjmeE"
           },
           {
-            "nodeId": "n-sFlkP4"
+            "nodeId": "n-sFlkP4",
+            "customText": "Cuidem l'arbrat"
           },
           {
             "nodeId": "n-OG6sfT",
@@ -151,7 +152,8 @@
     "n-anXrfn": {
       "type": "image",
       "data": {
-        "image": "r-V2MwB1"
+        "image": "r-V2MwB1",
+        "isExpandable": false
       },
       "config": {
         "size": "wide"
@@ -281,7 +283,7 @@
       "type": "image",
       "data": {
         "image": "r-DngxTG",
-        "isExpandable": true,
+        "isExpandable": false,
         "attribution": "<a href=\"https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html?</a>"
       }
     },
@@ -334,7 +336,7 @@
       "type": "image",
       "data": {
         "image": "r-TJBjjh",
-        "isExpandable": true,
+        "isExpandable": false,
         "attribution": "<a href=\"https://www.diarimes.com/ca/tarragona/220215/tarragona-comenca-millorar-parc-del-francoli_120640.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diarimes.com/ca/tarragona/220215/tarragona-comenca-millorar-parc-del-francoli_120640.html?</a>"
       }
     },
@@ -387,7 +389,7 @@
       "type": "image",
       "data": {
         "image": "r-v6FUSH",
-        "isExpandable": true,
+        "isExpandable": false,
         "attribution": "<a href=\"https://www.tarragona.cat/neteja-i-medi-ambient/noticies/noticies-2024/parcs-i-jardins-planta-una-setantena-darbres-a-les-escoles-de-tarragona/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.tarragona.cat/neteja-i-medi-ambient/noticies/noticies-2024/parcs-i-jardins-planta-una-setantena-darbres-a-les-escoles-de-tarragona/</a>"
       },
       "config": {
@@ -452,7 +454,7 @@
       "type": "image",
       "data": {
         "image": "r-GJnC25",
-        "isExpandable": true,
+        "isExpandable": false,
         "attribution": "<a href=\"https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/tgn-vila-florida/galeries-dimatges/galeria-dimatges-2022?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/tgn-vila-florida/galeries-dimatges/galeria-dimatges-2022?</a>"
       }
     },
@@ -505,7 +507,7 @@
       "type": "image",
       "data": {
         "image": "r-QcOcPT",
-        "isExpandable": true,
+        "isExpandable": false,
         "attribution": "<a href=\"https://www.instagram.com/p/De311FlDxFI/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.instagram.com/p/De311FlDxFI/</a>"
       },
       "config": {
@@ -570,7 +572,7 @@
       "type": "image",
       "data": {
         "image": "r-QD0vpN",
-        "isExpandable": true,
+        "isExpandable": false,
         "attribution": "<a href=\"https://www.diaridetarragona.com/tarragona/253983/oruga-procesionaria-llega-tarragona-ayuntamiento-aplica-nuevas-trampas-estrategias.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diaridetarragona.com/tarragona/253983/oruga-procesionaria-llega-tarragona-ayuntamiento-aplica-nuevas-trampas-estrategias.html?</a>"
       }
     },
@@ -605,7 +607,7 @@
       "type": "text",
       "data": {
         "type": "h2",
-        "text": "Cuidem l&apos;arbrat de Tarragona"
+        "text": "Cuidem l'arbrat"
       }
     },
     "n-uhy1u5": {
@@ -641,42 +643,48 @@
       "type": "image",
       "data": {
         "image": "r-ez2oCU",
-        "attribution": "L’ombra i l’evapotranspiració contribueixen a reduir la <strong>temperatura </strong>ambiental."
+        "attribution": "L’ombra i l’evapotranspiració contribueixen a reduir la <strong>temperatura </strong>ambiental.",
+        "isExpandable": false
       }
     },
     "n-MsL3vw": {
       "type": "image",
       "data": {
         "image": "r-c3XV1X",
-        "attribution": "Les fulles retenen pols i contaminants atmosfèrics millorant la <strong>qualitat de l&apos;aire</strong>"
+        "attribution": "Les fulles retenen pols i contaminants atmosfèrics millorant la <strong>qualitat de l&apos;aire</strong>",
+        "isExpandable": false
       }
     },
     "n-qlr9hp": {
       "type": "image",
       "data": {
         "image": "r-wDCWe0",
-        "attribution": "Els arbres proporcionen aliment i refugi a nombroses espècies millorant les condicions per a la <strong>biodiversitat</strong>"
+        "attribution": "Els arbres proporcionen aliment i refugi a nombroses espècies millorant les condicions per a la <strong>biodiversitat</strong>",
+        "isExpandable": false
       }
     },
     "n-WJUYMm": {
       "type": "image",
       "data": {
         "image": "r-7iP4oo",
-        "attribution": "La presència d’arbres afavoreix el <strong>benestar</strong> físic i emocional."
+        "attribution": "La presència d’arbres afavoreix el <strong>benestar</strong> físic i emocional.",
+        "isExpandable": false
       }
     },
     "n-tFNBKn": {
       "type": "image",
       "data": {
         "image": "r-FGyvVM",
-        "attribution": "Els arbres embelleixen el <strong>paisatge urbà</strong>, aporten identitat als carrers i creen espais públics més agradables i acollidors."
+        "attribution": "Els arbres embelleixen el <strong>paisatge urbà</strong>, aporten identitat als carrers i creen espais públics més agradables i acollidors.",
+        "isExpandable": false
       }
     },
     "n-KrTDRy": {
       "type": "image",
       "data": {
         "image": "r-a9lOnL",
-        "attribution": "Els arbres formen part del <strong>patrimoni</strong>, paisatge i identitat cultural de Tarragona."
+        "attribution": "Els arbres formen part del <strong>patrimoni</strong>, paisatge i identitat cultural de Tarragona.",
+        "isExpandable": false
       }
     },
     "n-JcqMQp": {

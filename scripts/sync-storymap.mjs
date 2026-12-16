@@ -1,6 +1,7 @@
-// Baixa el contingut publicat del StoryMap de la brigada (text i imatges) perquè /parcs-i-jardins/brigada-nova
+// Baixa el contingut publicat del StoryMap de la brigada (text i imatges) perquè /parcs-i-jardins
 // el mostri com a web, sense iframe. Ús: node scripts/sync-storymap.mjs
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { applyChanges } from './storymap-canvis.mjs';
 
 const ITEM = 'da113a2d32964206a895bf9a7676d411';
 const BASE = `https://www.arcgis.com/sharing/rest/content/items/${ITEM}/resources`;
@@ -15,6 +16,8 @@ const get = async (url) => {
 
 const story = await (await get(`${BASE}/published_data.json`)).json();
 if (!story.root || !story.nodes || !story.resources) throw new Error("El JSON del StoryMap no té l'estructura esperada");
+
+applyChanges(story.nodes);
 
 // Només les imatges que es fan servir: la versió ajustada (expressImage) té prioritat sobre l'original.
 const used = new Set();
