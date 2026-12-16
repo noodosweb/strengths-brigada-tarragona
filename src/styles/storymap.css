@@ -359,17 +359,9 @@ html:has(.storymap) {
   outline-offset: -4px;
 }
 
-.storymap .sm-gallery .sm-info svg {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 24px;
-  height: 24px;
-  padding: 3px;
-  box-sizing: border-box;
-  border: 1px solid var(--sm-line);
-  border-radius: 50%;
-  background: #fff;
+/* Sense la icona «i», per petició del client. */
+.sm-gallery .sm-info svg {
+  display: none;
 }
 
 .sm-gallery .sm-info p {
