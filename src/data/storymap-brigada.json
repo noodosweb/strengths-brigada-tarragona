@@ -152,7 +152,7 @@
     "n-anXrfn": {
       "type": "image",
       "data": {
-        "image": "r-V2MwB1",
+        "image": "web-melia",
         "isExpandable": false
       },
       "config": {
@@ -282,9 +282,17 @@
     "n-C7H61V": {
       "type": "image",
       "data": {
-        "image": "r-DngxTG",
-        "isExpandable": false,
-        "attribution": "<a href=\"https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diaridetarragona.com/tarragona/273839/poda-preventiva-palmeras-rotonda-tarragona-evitar-riesgos-vendavales.html?</a>"
+        "image": "web-poda",
+        "isExpandable": false
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fill": {
+            "x": 0.5,
+            "y": 0.3
+          }
+        }
       }
     },
     "n-axZAf0": {
@@ -335,9 +343,17 @@
     "n-GGFhJD": {
       "type": "image",
       "data": {
-        "image": "r-TJBjjh",
-        "isExpandable": false,
-        "attribution": "<a href=\"https://www.diarimes.com/ca/tarragona/220215/tarragona-comenca-millorar-parc-del-francoli_120640.html?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.diarimes.com/ca/tarragona/220215/tarragona-comenca-millorar-parc-del-francoli_120640.html?</a>"
+        "image": "web-gespes",
+        "isExpandable": false
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fill": {
+            "x": 0.6,
+            "y": 0.5
+          }
+        }
       }
     },
     "n-laqtPC": {
@@ -388,19 +404,15 @@
     "n-yQMqaw": {
       "type": "image",
       "data": {
-        "image": "r-v6FUSH",
-        "isExpandable": false,
-        "attribution": "<a href=\"https://www.tarragona.cat/neteja-i-medi-ambient/noticies/noticies-2024/parcs-i-jardins-planta-una-setantena-darbres-a-les-escoles-de-tarragona/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.tarragona.cat/neteja-i-medi-ambient/noticies/noticies-2024/parcs-i-jardins-planta-una-setantena-darbres-a-les-escoles-de-tarragona/</a>"
+        "image": "web-plantacio",
+        "isExpandable": false
       },
       "config": {
         "placement": {
           "type": "fill",
           "fill": {
-            "x": 0.5275274053350225,
-            "y": 0.8624166259765625
-          },
-          "fit": {
-            "color": "backgroundColor"
+            "x": 0.5,
+            "y": 0.45
           }
         }
       }
@@ -453,9 +465,17 @@
     "n-uoXe2x": {
       "type": "image",
       "data": {
-        "image": "r-GJnC25",
-        "isExpandable": false,
-        "attribution": "<a href=\"https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/tgn-vila-florida/galeries-dimatges/galeria-dimatges-2022?\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/tgn-vila-florida/galeries-dimatges/galeria-dimatges-2022?</a>"
+        "image": "web-reg",
+        "isExpandable": false
+      },
+      "config": {
+        "placement": {
+          "type": "fill",
+          "fill": {
+            "x": 0.5,
+            "y": 0.25
+          }
+        }
       }
     },
     "n-wwS5fC": {
@@ -838,35 +858,35 @@
       "width": 2032,
       "height": 1136
     },
-    "r-V2MwB1": {
-      "src": "/images/storymap/0xlzwIGA-43ThwFWBXefe.png",
-      "width": 299,
-      "height": 423
+    "web-melia": {
+      "src": "/images/storymap-web/melia.jpg",
+      "width": 1600,
+      "height": 1071
     },
     "r-iCd0D0": {
       "src": "/images/storymap/ezJ5CaqkMoHVGvRBWEnOj.png",
       "width": 1508,
       "height": 733
     },
-    "r-DngxTG": {
-      "src": "/images/storymap/-iqA4etKSG97F2WdFXCoS.png",
-      "width": 791,
-      "height": 498
+    "web-poda": {
+      "src": "/images/storymap-web/poda-i-manteniment-arbrat.jpg",
+      "width": 1148,
+      "height": 2040
     },
-    "r-TJBjjh": {
-      "src": "/images/storymap/tvBJXbBMJ7m5fSY7CKAGx.jpeg",
-      "width": 650,
-      "height": 430
+    "web-gespes": {
+      "src": "/images/storymap-web/cura-gespes-plantes-arbustos.jpg",
+      "width": 2048,
+      "height": 1536
     },
-    "r-v6FUSH": {
-      "src": "/images/storymap/ahZm0VMnZlgNx216Kgzly.png",
-      "width": 768,
-      "height": 576
+    "web-plantacio": {
+      "src": "/images/storymap-web/plantacio-arbres-vegetacio.jpg",
+      "width": 1530,
+      "height": 2040
     },
-    "r-GJnC25": {
-      "src": "/images/storymap/axOcpAfYMadQGHMyrNj8B.png",
-      "width": 768,
-      "height": 512
+    "web-reg": {
+      "src": "/images/storymap-web/manteniment-sistemes-reg.jpg",
+      "width": 1148,
+      "height": 2040
     },
     "r-QcOcPT": {
       "src": "/images/storymap/fI5y5hqQEpsjsGtQpHS0Z.png",
